@@ -1,0 +1,118 @@
+/**
+ * Dashboard global styles. The design system lives in @chatbot-pro/ui; this
+ * re-exports it and rebinds the sans/mono families to the self-hosted Geist
+ * fonts (wired via next/font in the root layout).
+ */
+@import '@chatbot-pro/ui/styles/globals.css';
+
+:root {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/**
+ * Ambient background motion for the widget preview (premium "Background
+ * Animation" choices). The embedded widget ships equivalent rules inside its own
+ * shadow DOM; these exist so the builder's preview animates identically.
+ */
+.cbp-anim-gradient {
+  background-size: 200% 200% !important;
+  animation: cbp-gradient-shift 8s ease infinite;
+}
+@keyframes cbp-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.cbp-anim-aurora::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgb(56 189 248 / 45%), transparent 45%),
+    radial-gradient(circle at 70% 60%, rgb(168 85 247 / 45%), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgb(16 185 129 / 40%), transparent 45%);
+  filter: blur(28px);
+  animation: cbp-aurora 12s ease-in-out infinite alternate;
+}
+@keyframes cbp-aurora {
+  0% {
+    transform: translate(-6%, -4%) rotate(0deg) scale(1);
+  }
+  100% {
+    transform: translate(6%, 4%) rotate(12deg) scale(1.15);
+  }
+}
+
+.cbp-anim-particles::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 70%) 1px, transparent 1.5px),
+    radial-gradient(circle, rgb(255 255 255 / 45%) 1px, transparent 1.5px);
+  background-size:
+    48px 48px,
+    72px 72px;
+  background-position:
+    0 0,
+    24px 36px;
+  animation: cbp-particles 18s linear infinite;
+}
+@keyframes cbp-particles {
+  from {
+    background-position:
+      0 0,
+      24px 36px;
+  }
+  to {
+    background-position:
+      0 -240px,
+      24px -204px;
+  }
+}
+
+.cbp-anim-mesh::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(at 20% 20%, rgb(99 102 241 / 40%) 0, transparent 50%),
+    radial-gradient(at 80% 25%, rgb(236 72 153 / 35%) 0, transparent 50%),
+    radial-gradient(at 25% 80%, rgb(14 165 233 / 35%) 0, transparent 50%),
+    radial-gradient(at 75% 75%, rgb(139 92 246 / 35%) 0, transparent 50%);
+  animation: cbp-mesh 10s ease-in-out infinite alternate;
+}
+@keyframes cbp-mesh {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.2) translate(-4%, 3%);
+  }
+}
+
+/* Ambient layers decorate; they must never eat clicks or motion preferences. */
+.cbp-anim-aurora,
+.cbp-anim-particles,
+.cbp-anim-mesh {
+  overflow: hidden;
+}
+.cbp-anim-aurora::after,
+.cbp-anim-particles::after,
+.cbp-anim-mesh::after {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbp-anim-gradient,
+  .cbp-anim-aurora::after,
+  .cbp-anim-particles::after,
+  .cbp-anim-mesh::after {
+    animation: none;
+  }
+}

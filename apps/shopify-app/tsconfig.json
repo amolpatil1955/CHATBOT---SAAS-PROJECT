@@ -1,0 +1,17 @@
+{
+  "extends": "@chatbot-pro/typescript-config/react-library.json",
+  "compilerOptions": {
+    "types": ["@remix-run/node", "vite/client", "node"],
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./app/*"]
+    },
+    "noEmit": true,
+    // Apps are never consumed as libraries — no .d.ts emit, so skip the
+    // declaration portability checks (TS2742) for pnpm's deep dependency paths.
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": ["app/**/*.ts", "app/**/*.tsx", "vite.config.ts", "env.d.ts"],
+  "exclude": ["node_modules", "build"]
+}

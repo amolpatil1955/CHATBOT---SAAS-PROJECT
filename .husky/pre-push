@@ -1,0 +1,2 @@
+# Run type checking across all workspaces before pushing.
+pnpm run typecheck

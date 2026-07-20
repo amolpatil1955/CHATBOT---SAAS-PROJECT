@@ -1,0 +1,19 @@
+{
+  "name": "@chatbot-pro/tailwind-config",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    "./theme": "./theme.css",
+    "./postcss": "./postcss.config.mjs"
+  },
+  "files": [
+    "theme.css",
+    "postcss.config.mjs"
+  ],
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

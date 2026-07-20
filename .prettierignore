@@ -1,0 +1,21 @@
+# Dependencies & build artifacts
+node_modules/
+.pnpm-store/
+dist/
+build/
+out/
+.next/
+.turbo/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+
+# Generated
+pnpm-lock.yaml
+packages/database/src/generated/
+**/*.generated.*
+CHANGELOG.md
+
+# Prisma migrations are managed by the CLI
+packages/database/prisma/migrations/

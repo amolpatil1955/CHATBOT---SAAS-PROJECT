@@ -1,0 +1,46 @@
+{
+  "name": "@chatbot-pro/shopify-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "shopify app dev",
+    "build": "remix vite:build",
+    "start": "remix-serve ./build/server/index.js",
+    "config:link": "shopify app config link",
+    "deploy": "shopify app deploy",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf .turbo build node_modules"
+  },
+  "dependencies": {
+    "@chatbot-pro/core": "workspace:*",
+    "@chatbot-pro/database": "workspace:*",
+    "@chatbot-pro/shared": "workspace:*",
+    "@chatbot-pro/shopify": "workspace:*",
+    "@remix-run/node": "^2.15.2",
+    "@remix-run/react": "^2.15.2",
+    "@remix-run/serve": "^2.15.2",
+    "@shopify/app-bridge-react": "^4.2.11",
+    "@shopify/polaris": "^13.9.5",
+    "@shopify/polaris-icons": "^9.3.1",
+    "@shopify/shopify-app-remix": "^3.8.5",
+    "@shopify/shopify-app-session-storage-prisma": "^6.0.1",
+    "isbot": "^5.1.19",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@chatbot-pro/eslint-config": "workspace:*",
+    "@chatbot-pro/typescript-config": "workspace:*",
+    "@remix-run/dev": "^2.15.2",
+    "@shopify/cli": "^3.94.3",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "eslint": "^9.17.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

@@ -1,0 +1,45 @@
+# Shopify app configuration.
+# Managed by the Shopify CLI — run `pnpm --filter @chatbot-pro/shopify-app config:link`
+# to connect this file to an app in your Partners account. Values below are
+# placeholders for local development.
+
+client_id = "REPLACE_WITH_SHOPIFY_API_KEY"
+name = "ChatBot Pro AI"
+handle = "chatbot-pro-ai"
+application_url = "https://localhost:3001"
+embedded = true
+
+[access_scopes]
+scopes = "read_products,read_content,write_content"
+
+[auth]
+redirect_urls = [
+  "https://localhost:3001/auth/callback",
+  "https://localhost:3001/auth/shopify/callback",
+  "https://localhost:3001/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2025-01"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "/webhooks/app/uninstalled"
+
+# Keep the local subscription mirror in sync with Shopify Billing.
+[[webhooks.subscriptions]]
+topics = ["app_subscriptions/update"]
+uri = "/webhooks/app/subscriptions"
+
+# Mandatory GDPR / privacy compliance webhooks (required for App Store review).
+# All three dispatch to a single handler that branches on the topic.
+[webhooks.privacy_compliance]
+customer_data_request_url = "https://localhost:3001/webhooks/compliance"
+customer_deletion_url = "https://localhost:3001/webhooks/compliance"
+shop_deletion_url = "https://localhost:3001/webhooks/compliance"
+
+[pos]
+embedded = false
+
+[build]
+include_config_on_deploy = true

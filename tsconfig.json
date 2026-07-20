@@ -1,0 +1,17 @@
+{
+  "//": "Root tsconfig used by editors for repo-wide IntelliSense. Each app/package extends @chatbot-pro/typescript-config and owns its own compilation.",
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/database" },
+    { "path": "./packages/ui" },
+    { "path": "./packages/ai" },
+    { "path": "./packages/rag" },
+    { "path": "./packages/firecrawl" },
+    { "path": "./packages/mcp" },
+    { "path": "./packages/shopify" },
+    { "path": "./apps/dashboard" },
+    { "path": "./apps/widget" },
+    { "path": "./apps/shopify-app" }
+  ]
+}

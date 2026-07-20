@@ -1,0 +1,85 @@
+{
+  "name": "chatbot-pro-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ChatBot Pro AI — Production-ready AI SaaS chatbot platform for Shopify.",
+  "author": "Harris Luxury Realty <frank@harrisluxuryrealty.com>",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@9.12.3",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint -- --fix",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "vitest run --config vitest.root.mts --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install --with-deps chromium",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,mjs,cjs,yaml,yml}\" --ignore-path .gitignore --ignore-path .prettierignore",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,mjs,cjs,yaml,yml}\" --ignore-path .gitignore --ignore-path .prettierignore",
+    "audit": "pnpm audit --audit-level high",
+    "audit:ci": "pnpm audit --audit-level high --prod",
+    "clean": "turbo run clean && rimraf node_modules .turbo",
+    "db:generate": "turbo run db:generate",
+    "db:migrate": "turbo run db:migrate",
+    "db:push": "turbo run db:push",
+    "db:indexes": "pnpm --filter @chatbot-pro/database db:indexes",
+    "db:setup": "pnpm --filter @chatbot-pro/database db:setup",
+    "db:studio": "pnpm --filter @chatbot-pro/database db:studio",
+    "db:seed": "pnpm --filter @chatbot-pro/database db:seed",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@chatbot-pro/eslint-config": "workspace:*",
+    "@chatbot-pro/typescript-config": "workspace:*",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.11",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.9",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10",
+    "@vitest/coverage-v8": "^4.1.10",
+    "@playwright/test": "^1.49.1"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yaml,yml,css}": [
+      "prettier --write"
+    ]
+  },
+  "pnpm": {
+    "//": "Pin React typings for the Remix (React 18) app so its react-router deps don't resolve the React 19 @types hoisted by the other apps.",
+    "packageExtensions": {
+      "@remix-run/react": {
+        "peerDependencies": {
+          "@types/react": "*",
+          "@types/react-dom": "*"
+        }
+      },
+      "react-router": {
+        "peerDependencies": {
+          "@types/react": "*"
+        }
+      },
+      "react-router-dom": {
+        "peerDependencies": {
+          "@types/react": "*",
+          "@types/react-dom": "*"
+        }
+      }
+    }
+  }
+}

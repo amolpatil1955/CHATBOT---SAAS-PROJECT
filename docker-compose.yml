@@ -1,0 +1,85 @@
+name: chatbot-pro
+
+# Local development infrastructure for ChatBot Pro AI.
+#   docker compose up -d       # start everything
+#   docker compose down        # stop (keeps volumes)
+#   docker compose down -v     # stop + wipe data
+#
+# Credentials here are for LOCAL DEV ONLY — never reuse in production.
+
+services:
+  postgres:
+    # pgvector image = Postgres 16 + the vector extension the RAG store needs.
+    image: pgvector/pgvector:pg16
+    container_name: chatbot-pro-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chatbot
+      POSTGRES_PASSWORD: chatbot
+      POSTGRES_DB: chatbot_pro
+    ports:
+      # Host port is configurable to avoid clashing with a native Postgres on
+      # 5432 (set POSTGRES_PORT in .env). Container always listens on 5432.
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U chatbot -d chatbot_pro']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: chatbot-pro-redis
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: chatbot-pro-minio
+    restart: unless-stopped
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - '9000:9000' # S3 API
+      - '9001:9001' # Web console
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # One-shot job: create the app bucket in MinIO after it starts.
+  minio-setup:
+    image: minio/mc:latest
+    container_name: chatbot-pro-minio-setup
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 minioadmin minioadmin;
+      mc mb --ignore-existing local/chatbot-pro;
+      mc anonymous set download local/chatbot-pro;
+      echo 'MinIO bucket ready.';
+      "
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:

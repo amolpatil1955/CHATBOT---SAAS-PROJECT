@@ -1,0 +1,63 @@
+{
+  "name": "@chatbot-pro/core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./merchant": "./src/merchant/index.ts",
+    "./dashboard": "./src/dashboard/index.ts",
+    "./store": "./src/store/index.ts",
+    "./website": "./src/website/index.ts",
+    "./indexing": "./src/indexing/index.ts",
+    "./retrieval": "./src/retrieval/index.ts",
+    "./widget": "./src/widget/index.ts",
+    "./sync": "./src/sync/index.ts",
+    "./uploads": "./src/uploads/index.ts",
+    "./analytics": "./src/analytics/index.ts",
+    "./billing": "./src/billing/index.ts",
+    "./apikeys": "./src/apikeys/index.ts",
+    "./gdpr": "./src/gdpr/index.ts",
+    "./system": "./src/system/index.ts",
+    "./auth": "./src/auth/index.ts",
+    "./knowledge": "./src/knowledge/index.ts",
+    "./conversations": "./src/conversations/index.ts",
+    "./settings": "./src/settings/index.ts",
+    "./integrations": "./src/integrations/index.ts",
+    "./automation": "./src/automation/index.ts",
+    "./agents": "./src/agents/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify:retrieval": "tsx scripts/verify-retrieval.mts",
+    "verify:website": "tsx scripts/verify-website.mts",
+    "verify:widget-premium": "tsx scripts/verify-widget-premium.mts",
+    "verify:widget-assets": "tsx scripts/verify-widget-assets.mts",
+    "clean": "rimraf .turbo node_modules dist"
+  },
+  "dependencies": {
+    "@chatbot-pro/ai": "workspace:*",
+    "@chatbot-pro/conversation": "workspace:*",
+    "@chatbot-pro/database": "workspace:*",
+    "@chatbot-pro/firecrawl": "workspace:*",
+    "@chatbot-pro/events": "workspace:*",
+    "@chatbot-pro/jobs": "workspace:*",
+    "@chatbot-pro/rag": "workspace:*",
+    "@chatbot-pro/search": "workspace:*",
+    "@chatbot-pro/shared": "workspace:*",
+    "@chatbot-pro/shopify": "workspace:*"
+  },
+  "devDependencies": {
+    "@chatbot-pro/eslint-config": "workspace:*",
+    "@chatbot-pro/typescript-config": "workspace:*",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "extends": "@chatbot-pro/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      // Pin React's typings to this app's React 19 copy. Next's bundled
+      // styled-jsx types resolve `react` from deep in the pnpm store and would
+      // otherwise pick up the React 18 @types hoisted for the Remix app,
+      // polluting the global JSX namespace (spurious "children missing in
+      // ReactPortal" errors). See react-version-split.
+      "react": ["./node_modules/@types/react"],
+      "react-dom": ["./node_modules/@types/react-dom"]
+    },
+    // Resolve `/// <reference types>` directives (e.g. from Next's bundled
+    // styled-jsx) against this app's own @types only, so they can't walk up
+    // into the React 18 @types hoisted for the Remix app.
+    "typeRoots": ["./node_modules/@types"],
+    "plugins": [{ "name": "next" }]
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

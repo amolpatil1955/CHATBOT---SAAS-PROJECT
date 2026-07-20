@@ -1,0 +1,35 @@
+{
+  "name": "@chatbot-pro/agent",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify:chat": "tsx scripts/verify-chat.mts",
+    "clean": "rimraf .turbo node_modules dist"
+  },
+  "dependencies": {
+    "@chatbot-pro/ai": "workspace:*",
+    "@chatbot-pro/conversation": "workspace:*",
+    "@chatbot-pro/core": "workspace:*",
+    "@chatbot-pro/database": "workspace:*",
+    "@chatbot-pro/rag": "workspace:*",
+    "@chatbot-pro/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@chatbot-pro/eslint-config": "workspace:*",
+    "@chatbot-pro/typescript-config": "workspace:*",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  }
+}
