@@ -174,8 +174,8 @@ importers:
         specifier: ^3.8.5
         version: 3.8.5(@remix-run/node@2.17.5(typescript@5.9.3))(@remix-run/react@2.17.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3))(@shopify/polaris@13.9.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
       '@shopify/shopify-app-session-storage-prisma':
-        specifier: ^6.0.1
-        version: 6.0.9(@prisma/client@6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3))(@shopify/shopify-api@11.14.1)(@shopify/shopify-app-session-storage@3.0.20(@shopify/shopify-api@11.14.1))(prisma@6.19.3(typescript@5.9.3))
+        specifier: ^9.0.1
+        version: 9.0.1(@prisma/client@6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3))(@shopify/shopify-api@11.14.1)(@shopify/shopify-app-session-storage@3.0.20(@shopify/shopify-api@11.14.1))(prisma@6.19.3(typescript@5.9.3))
       isbot:
         specifier: ^5.1.19
         version: 5.2.0
@@ -2991,13 +2991,13 @@ packages:
       '@shopify/polaris':
         optional: true
 
-  '@shopify/shopify-app-session-storage-prisma@6.0.9':
-    resolution: {integrity: sha512-ntwRgptt9WIwdoalJusKY1PSdBXk6NgrCKLwapeW+OUzBkzCMdsG1OwKbGfQkP34xwQQPaeD8zTTeRcyA+Y0dw==}
+  '@shopify/shopify-app-session-storage-prisma@9.0.1':
+    resolution: {integrity: sha512-f/RT4X6hSADfh53dl9+cc0Ev9QcTwy01GoJFnNQRmjpSsNdDq7oBuCFbz/IufU+C9MJ/1wGi5haOr0R7VIcd2Q==}
     peerDependencies:
-      '@prisma/client': ^6.6.0
-      '@shopify/shopify-api': ^11.0.0
-      '@shopify/shopify-app-session-storage': ^3.0.0
-      prisma: ^6.6.0
+      '@prisma/client': ^6.19.0
+      '@shopify/shopify-api': ^13.0.0
+      '@shopify/shopify-app-session-storage': ^5.0.0
+      prisma: ^6.19.0
 
   '@shopify/shopify-app-session-storage@3.0.20':
     resolution: {integrity: sha512-qgO3XCi81EkLumXDVS5MgaKeLBsezJVKaS/QHjRQvLI1XsNaFlH+xguZOIFo6cqVjBCKoBplaQAJX3w9LBdc/Q==}
@@ -8797,7 +8797,7 @@ snapshots:
       - encoding
       - typescript
 
-  '@shopify/shopify-app-session-storage-prisma@6.0.9(@prisma/client@6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3))(@shopify/shopify-api@11.14.1)(@shopify/shopify-app-session-storage@3.0.20(@shopify/shopify-api@11.14.1))(prisma@6.19.3(typescript@5.9.3))':
+  '@shopify/shopify-app-session-storage-prisma@9.0.1(@prisma/client@6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3))(@shopify/shopify-api@11.14.1)(@shopify/shopify-app-session-storage@3.0.20(@shopify/shopify-api@11.14.1))(prisma@6.19.3(typescript@5.9.3))':
     dependencies:
       '@prisma/client': 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
       '@shopify/shopify-api': 11.14.1
