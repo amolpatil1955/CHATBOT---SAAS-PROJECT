@@ -15,9 +15,9 @@
   "devDependencies": {
     "@chatbot-pro/eslint-config": "workspace:*",
     "@chatbot-pro/typescript-config": "workspace:*",
-    "eslint": "^9.17.0",
+    "eslint": "^10.8.0",
     "globals": "^15.14.0",
     "rimraf": "^6.0.1",
-    "typescript": "^5.7.2"
+    "typescript": "^7.0.2"
   }
 }
