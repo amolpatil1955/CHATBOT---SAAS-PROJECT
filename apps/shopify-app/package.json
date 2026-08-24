@@ -34,13 +34,13 @@
     "@chatbot-pro/eslint-config": "workspace:*",
     "@chatbot-pro/typescript-config": "workspace:*",
     "@remix-run/dev": "^2.15.2",
-    "@shopify/cli": "^3.94.3",
-    "@types/node": "^22.10.2",
+    "@shopify/cli": "^4.7.0",
+    "@types/node": "^26.2.0",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
-    "eslint": "^9.17.0",
+    "eslint": "^10.8.1",
     "rimraf": "^6.0.1",
-    "typescript": "^5.7.2",
-    "vite": "^6.0.5"
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
   }
 }
