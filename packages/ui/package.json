@@ -27,7 +27,7 @@
     "@radix-ui/react-tooltip": "^1.2.12",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^0.469.0",
+    "lucide-react": "^1.25.0",
     "tailwind-merge": "^2.6.0",
     "tw-animate-css": "^1.2.0"
   },
